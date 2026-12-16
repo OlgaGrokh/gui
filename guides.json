@@ -20,5 +20,16 @@
       "ru": "../Caldera-filters-guidelines.md",
       "en": "../Caldera-filters-guidelines-en.md"
     }
+  },
+  {
+    "id": "icons",
+    "title": {
+      "ru": "Иконки (Tabler)",
+      "en": "Icons (Tabler)"
+    },
+    "files": {
+      "ru": "../Caldera-icons-tabler-guidelines.md"
+    },
+    "assets": "../icons-tabler/site-assets.json"
   }
 ]

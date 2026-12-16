@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Caldera Guidelines</title>
 <meta name="claude:search" content="Design system guidelines site with a list of guides, a RU / EN language switch and a table of contents. Each guide is rendered from Markdown into sections with buttons that copy a section or the whole guide as formatted text or Markdown. A documentation reader in the style of a design-system handbook.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -111,6 +112,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sec-head .btn { opacity: 0.55; font-size: 12px; padding: 4px 10px; }
 .sec-head:hover .btn, .sec-head .btn:focus-visible, .sec-head .btn.done { opacity: 1; }
 
+.ico { display: inline-flex; vertical-align: middle; color: var(--fg); }
+.ico svg { width: 28px; height: 28px; stroke-width: 1.75; }
+.ico-cur { width: 40px; height: 40px; border-radius: 6px; vertical-align: middle; }
+.doc h3 .ico-cur { margin-left: 6px; }
 .mobile-guides { display: none; }
 .toast { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 13px; z-index: 20; }
 
@@ -163,9 +168,17 @@ html { scroll-behavior: smooth; }
 <div class="toast" id="toast" hidden></div>
 
 <script id="guides-data" type="application/json">__GUIDES_JSON__</script>
+<script id="icons-data" type="application/json">__ICONS_JSON__</script>
 <script>
 (function () {
   const GUIDES = JSON.parse(document.getElementById('guides-data').textContent);
+  const ICONS = JSON.parse(document.getElementById('icons-data').textContent);
+  const TOKEN = /\{\{(ti|cur):([a-z0-9-]+)\}\}/g;
+  const icons = html => html.replace(TOKEN, (m, k, n) => k === 'ti'
+    ? (ICONS.ti[n] ? '<span class="ico">' + ICONS.ti[n] + '</span>' : m)
+    : (ICONS.cur[n] ? '<img class="ico-cur" alt="" src="' + ICONS.cur[n] + '">' : m));
+  const plain = md => md.replace(TOKEN, '').replace(/ +\|/g, ' |');
+  GUIDES.forEach(g => Object.values(g.docs).forEach(d => { d.md = plain(d.md); d.sections.forEach(s => { s.md = plain(s.md); s.html = icons(s.html); }); }));
   const UI = {
     ru: { guides: 'Гайдлайны', toc: 'На странице', rich: 'Копировать текст', md: 'Копировать Markdown', sec: 'Копировать раздел',
           copied: 'Скопировано', copiedMd: 'Markdown скопирован', fail: 'Не удалось скопировать — текст выделен, нажмите ⌘C', note: 'Текст копируется с форматированием и вставляется в Confluence или Word как есть.' },
