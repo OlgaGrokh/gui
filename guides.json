@@ -31,5 +31,15 @@
       "ru": "../Caldera-icons-tabler-guidelines.md"
     },
     "assets": "../icons-tabler/site-assets.json"
+  },
+  {
+    "id": "icons-lucide",
+    "title": {
+      "ru": "Иконки (Lucide)",
+      "en": "Icons (Lucide)"
+    },
+    "files": {
+      "ru": "../Caldera-icons-lucide-guidelines.md"
+    }
   }
 ]

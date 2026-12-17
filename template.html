@@ -173,10 +173,10 @@ html { scroll-behavior: smooth; }
 (function () {
   const GUIDES = JSON.parse(document.getElementById('guides-data').textContent);
   const ICONS = JSON.parse(document.getElementById('icons-data').textContent);
-  const TOKEN = /\{\{(ti|cur):([a-z0-9-]+)\}\}/g;
-  const icons = html => html.replace(TOKEN, (m, k, n) => k === 'ti'
-    ? (ICONS.ti[n] ? '<span class="ico">' + ICONS.ti[n] + '</span>' : m)
-    : (ICONS.cur[n] ? '<img class="ico-cur" alt="" src="' + ICONS.cur[n] + '">' : m));
+  const TOKEN = /\{\{(ti|lu|cur):([a-z0-9-]+)\}\}/g;
+  const icons = html => html.replace(TOKEN, (m, k, n) => !(ICONS[k] && ICONS[k][n]) ? m
+    : k === 'cur' ? '<img class="ico-cur" alt="" src="' + ICONS.cur[n] + '">'
+    : '<span class="ico">' + ICONS[k][n] + '</span>');
   const plain = md => md.replace(TOKEN, '').replace(/ +\|/g, ' |');
   GUIDES.forEach(g => Object.values(g.docs).forEach(d => { d.md = plain(d.md); d.sections.forEach(s => { s.md = plain(s.md); s.html = icons(s.html); }); }));
   const UI = {
